@@ -27,13 +27,19 @@ body.is-presenting{cursor:pointer}body.is-presenting .toolbar,body.is-presenting
 
 [hidden] { display: none !important; }
 .countdown {
+  width: 5ch;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  text-align: right;
   font-size: min(29vw, 62dvh);
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   line-height: 1;
   white-space: nowrap;
 }
-.countdown--hours { font-size: min(18vw, 62dvh); }
+.countdown--hours {
+  width: 8ch;
+  font-size: min(18vw, 62dvh);
+}
 .countdown-exit {
   position: fixed;
   right: max(12px, env(safe-area-inset-right));

@@ -53,6 +53,8 @@ body.is-presenting{cursor:pointer}body.is-presenting .toolbar,body.is-presenting
 .countdown--hours {
   font-size: min(17vw, 62dvh);
 }
+.countdown--finished { color: #7dd3fc; }
+:root[data-theme="light"] .countdown--finished { color: #0369a1; }
 .countdown-exit {
   position: fixed;
   right: max(12px, env(safe-area-inset-right));

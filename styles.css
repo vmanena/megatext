@@ -26,9 +26,17 @@ body.is-presenting{cursor:pointer}body.is-presenting .toolbar,body.is-presenting
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
 [hidden] { display: none !important; }
+/* Inter digit subset, licensed under SIL OFL 1.1 (Inter-OFL.txt). */
+@font-face {
+  font-family: "MegaText Countdown";
+  src: url("data:font/woff2;base64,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") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+0030-003A;
+}
 .countdown {
   width: 5ch;
-  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-family: "MegaText Countdown", ui-monospace, "Cascadia Mono", Consolas, monospace;
   text-align: right;
   font-size: min(29vw, 62dvh);
   font-weight: 900;

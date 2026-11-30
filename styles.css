@@ -34,22 +34,14 @@ body.is-presenting{cursor:pointer}body.is-presenting .toolbar,body.is-presenting
   font-display: swap;
 }
 .countdown {
-  display: grid;
   font-family: "MegaText Inter", ui-monospace, "Cascadia Mono", Consolas, monospace;
-  text-align: right;
+  text-align: center;
   font-size: min(28vw, 62dvh);
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   line-height: 1;
   white-space: nowrap;
 }
-/* Reserve space using the actual digit and colon widths of the active font. */
-.countdown::before, .countdown > span { grid-area: 1 / 1; }
-.countdown::before {
-  content: "88:88";
-  visibility: hidden;
-}
-.countdown--hours::before { content: "88:88:88"; }
 .countdown--hours {
   font-size: min(17vw, 62dvh);
 }

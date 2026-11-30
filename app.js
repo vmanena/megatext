@@ -60,10 +60,11 @@ async function enterPresentation(){
   message.readOnly=true;
   message.blur();
   try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen()}catch{}
-  fitText();
+  if (countdown.hidden) fitText();
 }
 
 async function leavePresentation(){
+  resetCountdown();
   document.body.classList.remove('is-presenting');
   message.readOnly=false;
   if(document.fullscreenElement){try{await document.exitFullscreen()}catch{}}
@@ -89,13 +90,94 @@ themeButton.addEventListener('click',()=>{
 });
 clearButton.addEventListener('click',()=>{message.value='';storage.remove('sessionStorage',keys.text);setToolbar(false);fitText();message.focus()});
 fullscreenButton.addEventListener('click',enterPresentation);
-display.addEventListener('click',()=>{if(document.body.classList.contains('is-presenting'))leavePresentation()});
+display.addEventListener('click',()=>{if(document.body.classList.contains('is-presenting')&&countdown.hidden)leavePresentation()});
 document.addEventListener('fullscreenchange',()=>{
   if(!document.fullscreenElement&&document.body.classList.contains('is-presenting')){
-    document.body.classList.remove('is-presenting');message.readOnly=false;fitText();
+    leavePresentation();
   }
 });
-window.addEventListener('resize',fitText);
+window.addEventListener('resize', () => { if (countdown.hidden) fitText(); });
+
+const countdownButton = document.querySelector('#countdownButton');
+const countdownDialog = document.querySelector('#countdownDialog');
+const countdownMode = document.querySelector('#countdownMode');
+const minutesInput = document.querySelector('#countdownMinutes');
+const secondsInput = document.querySelector('#countdownSeconds');
+const clockInput = document.querySelector('#countdownClock');
+const countdownError = document.querySelector('#countdownError');
+const countdown = document.querySelector('#countdown');
+const countdownExit = document.querySelector('#countdownExit');
+let countdownInterval;
+
+function resetCountdown() {
+  clearInterval(countdownInterval);
+  countdown.hidden = true;
+  countdownExit.hidden = true;
+  message.hidden = false;
+}
+
+function updateCountdownMode() {
+  const useClock = countdownMode.value === 'clock';
+  document.querySelector('#durationFields').hidden = useClock;
+  document.querySelector('#clockField').hidden = !useClock;
+  minutesInput.disabled = useClock;
+  secondsInput.disabled = useClock;
+  clockInput.disabled = !useClock;
+  countdownError.hidden = true;
+}
+
+function countdownDeadline(now) {
+  if (countdownMode.value === 'duration') {
+    return now.getTime() + (minutesInput.valueAsNumber * 60 + secondsInput.valueAsNumber) * 1000;
+  }
+  const [hours, minutes] = clockInput.value.split(':').map(Number);
+  const target = new Date(now);
+  target.setHours(hours, minutes, 0, 0);
+  if (target <= now) {
+    target.setDate(target.getDate() + 1);
+    target.setHours(hours, minutes, 0, 0);
+  }
+  return target.getTime();
+}
+
+function renderCountdown(deadline) {
+  const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+  const hours = Math.floor(remaining / 3600);
+  const minutes = Math.floor(remaining / 60) % 60;
+  const seconds = remaining % 60;
+  const parts = hours ? [hours, minutes, seconds] : [minutes, seconds];
+  countdown.classList.toggle('countdown--hours', hours > 0);
+  const formatted = parts.map(part => String(part).padStart(2, '0')).join(':');
+  if (countdown.textContent !== formatted) countdown.textContent = formatted;
+  if (!remaining) clearInterval(countdownInterval);
+}
+
+countdownButton.addEventListener('click', () => {
+  updateCountdownMode();
+  countdownDialog.showModal();
+});
+countdownMode.addEventListener('change', updateCountdownMode);
+document.querySelector('#countdownForm').addEventListener('input', () => { countdownError.hidden = true; });
+document.querySelector('#countdownCancel').addEventListener('click', () => countdownDialog.close());
+countdownExit.addEventListener('click', leavePresentation);
+document.querySelector('#countdownForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const now = new Date();
+  const deadline = countdownDeadline(now);
+  if (deadline <= now.getTime()) {
+    countdownError.textContent = 'Zadejte odpočet alespoň na jednu sekundu.';
+    countdownError.hidden = false;
+    return;
+  }
+  countdownDialog.close();
+  message.hidden = true;
+  countdown.hidden = false;
+  countdownExit.hidden = false;
+  countdownInterval = setInterval(() => renderCountdown(deadline), 100);
+  renderCountdown(deadline);
+  enterPresentation();
+  countdownExit.focus({ preventScroll: true });
+});
 
 const savedTheme=storage.get('localStorage',keys.theme);
 applyTheme(savedTheme==='light'?'light':'dark');

@@ -106,6 +106,7 @@ const secondsInput = document.querySelector('#countdownSeconds');
 const clockInput = document.querySelector('#countdownClock');
 const countdownError = document.querySelector('#countdownError');
 const countdown = document.querySelector('#countdown');
+const countdownValue = document.querySelector('#countdownValue');
 const countdownExit = document.querySelector('#countdownExit');
 let countdownInterval;
 
@@ -150,7 +151,7 @@ function renderCountdown(deadline) {
     ? `${hours}:${String(minutes).padStart(2, '0')}:${paddedSeconds}`
     : `${minutes}:${paddedSeconds}`;
   countdown.classList.toggle('countdown--hours', hours > 0);
-  if (countdown.textContent !== formatted) countdown.textContent = formatted;
+  if (countdownValue.textContent !== formatted) countdownValue.textContent = formatted;
   if (!remaining) clearInterval(countdownInterval);
 }
 

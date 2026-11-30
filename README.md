@@ -7,13 +7,18 @@ Jednoduchý nástroj pro zobrazení krátkého textu nebo odpočtu přes celou o
 - automatické přizpůsobení velikosti textu obrazovce;
 - zachování ručně vložených řádků;
 - světlý a tmavý režim;
+- režim pro dyslektiky s písmem OpenDyslexic;
 - režim celé obrazovky;
 - odpočet po zadanou dobu nebo do určitého času;
 - ovládání na počítači i mobilu;
 - offline provoz po prvním načtení;
 - bez účtu, analytiky a externích knihoven.
 
-Text se ukládá pouze do `sessionStorage`, takže přežije obnovení stránky, ale po zavření karty se neuchovává. Motiv a zvolená maximální velikost písma se ukládají do `localStorage`.
+Text se ukládá pouze do `sessionStorage`, takže přežije obnovení stránky, ale po zavření karty se neuchovává. Motiv, zvolená maximální velikost písma a stav režimu pro dyslektiky se ukládají do `localStorage`.
+
+## Režim pro dyslektiky
+
+V nastavení pod ozubeným kolečkem klikněte na **Režim pro dyslektiky**. Rozepsaný text se hned zobrazí písmem [OpenDyslexic](https://opendyslexic.org/). Dalším kliknutím se vrátíte k výchozímu písmu. MegaText si volbu zapamatuje a písmo je dostupné i offline po prvním načtení aplikace.
 
 ## Odpočet
 

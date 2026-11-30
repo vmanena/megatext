@@ -3,6 +3,7 @@ const display=document.querySelector('#display');
 const toolbar=document.querySelector('#toolbar');
 const settingsButton=document.querySelector('#settingsButton');
 const sizeInput=document.querySelector('#sizeInput');
+const dyslexiaButton=document.querySelector('#dyslexiaButton');
 const themeButton=document.querySelector('#themeButton');
 const clearButton=document.querySelector('#clearButton');
 const fullscreenButton=document.querySelector('#fullscreenButton');
@@ -13,7 +14,7 @@ const storage={
   set(area,key,value){try{window[area].setItem(key,value)}catch{}},
   remove(area,key){try{window[area].removeItem(key)}catch{}}
 };
-const keys={text:'megatext:text',size:'megatext:size',theme:'megatext:theme'};
+const keys={text:'megatext:text',size:'megatext:size',theme:'megatext:theme',dyslexia:'megatext:dyslexia'};
 
 function setToolbar(open){
   toolbar.classList.toggle('is-open',open);
@@ -53,6 +54,24 @@ function applyTheme(theme){
   themeButton.textContent=light?'Tmavý režim':'Světlý režim';
   themeMeta.content=light?'#ffffff':'#111827';
 }
+
+function applyTextFont(useOpenDyslexic) {
+  document.documentElement.dataset.dyslexia = String(useOpenDyslexic);
+  dyslexiaButton.setAttribute('aria-pressed', String(useOpenDyslexic));
+  fitText();
+  const face = useOpenDyslexic ? '400 1em "OpenDyslexic"' : '900 1em "MegaText Inter"';
+  document.fonts?.load(face).then(() => {
+    if (countdown.hidden && document.documentElement.dataset.dyslexia === String(useOpenDyslexic)) {
+      fitText();
+    }
+  }).catch(() => {});
+}
+
+dyslexiaButton.addEventListener('click', () => {
+  const enabled = dyslexiaButton.getAttribute('aria-pressed') !== 'true';
+  storage.set('localStorage', keys.dyslexia, String(enabled));
+  applyTextFont(enabled);
+});
 
 async function enterPresentation(){
   setToolbar(false);
@@ -201,8 +220,5 @@ applyTheme(savedTheme==='light'?'light':'dark');
 const savedSize=Number(storage.get('localStorage',keys.size));
 if(savedSize>=48&&savedSize<=320)sizeInput.value=String(savedSize);
 message.value=storage.get('sessionStorage',keys.text)||'';
-fitText();
-document.fonts?.load('900 1em "MegaText Inter"').then(() => {
-  if (countdown.hidden) fitText();
-}).catch(() => {});
+applyTextFont(storage.get('localStorage', keys.dyslexia) === 'true');
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));

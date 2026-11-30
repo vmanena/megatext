@@ -113,3 +113,20 @@ body.is-presenting{cursor:pointer}body.is-presenting .toolbar,body.is-presenting
 }
 .countdown-presets .button { padding-inline: 8px; }
 .countdown-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("OpenDyslexic-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root[data-dyslexia="true"] .message {
+  font-family: "OpenDyslexic", "MegaText Inter", system-ui, sans-serif;
+  font-weight: 400;
+}
+
+#dyslexiaButton[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-text);
+}

@@ -35,7 +35,9 @@
   <main class="display" id="display">
     <label class="sr-only" for="message">Text, který chcete zobrazit</label>
     <textarea id="message" class="message" rows="1" wrap="off" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Napište text…" autofocus></textarea>
-    <div class="countdown" id="countdown" role="timer" aria-label="Zbývající čas" hidden></div>
+    <div class="countdown" id="countdown" role="timer" aria-label="Zbývající čas" hidden>
+      <span id="countdownValue"></span>
+    </div>
     <button class="button countdown-exit" id="countdownExit" type="button" hidden>Ukončit odpočet</button>
   </main>
 

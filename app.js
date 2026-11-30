@@ -106,6 +106,7 @@ const secondsInput = document.querySelector('#countdownSeconds');
 const clockInput = document.querySelector('#countdownClock');
 const countdownError = document.querySelector('#countdownError');
 const countdown = document.querySelector('#countdown');
+const countdownValue = document.querySelector('#countdownValue');
 const countdownExit = document.querySelector('#countdownExit');
 let countdownInterval;
 
@@ -150,7 +151,7 @@ function renderCountdown(deadline) {
     ? `${hours}:${String(minutes).padStart(2, '0')}:${paddedSeconds}`
     : `${minutes}:${paddedSeconds}`;
   countdown.classList.toggle('countdown--hours', hours > 0);
-  if (countdown.textContent !== formatted) countdown.textContent = formatted;
+  if (countdownValue.textContent !== formatted) countdownValue.textContent = formatted;
   if (!remaining) clearInterval(countdownInterval);
 }
 
@@ -187,4 +188,7 @@ const savedSize=Number(storage.get('localStorage',keys.size));
 if(savedSize>=48&&savedSize<=320)sizeInput.value=String(savedSize);
 message.value=storage.get('sessionStorage',keys.text)||'';
 fitText();
+document.fonts?.load('900 1em "MegaText Inter"').then(() => {
+  if (countdown.hidden) fitText();
+}).catch(() => {});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));

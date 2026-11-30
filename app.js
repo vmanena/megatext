@@ -188,4 +188,7 @@ const savedSize=Number(storage.get('localStorage',keys.size));
 if(savedSize>=48&&savedSize<=320)sizeInput.value=String(savedSize);
 message.value=storage.get('sessionStorage',keys.text)||'';
 fitText();
+document.fonts?.load('900 1em "MegaText Inter"').then(() => {
+  if (countdown.hidden) fitText();
+}).catch(() => {});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));

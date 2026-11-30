@@ -100,6 +100,7 @@ window.addEventListener('resize', () => { if (countdown.hidden) fitText(); });
 
 const countdownButton = document.querySelector('#countdownButton');
 const countdownDialog = document.querySelector('#countdownDialog');
+const countdownPresets = document.querySelector('#countdownPresets');
 const countdownMode = document.querySelector('#countdownMode');
 const minutesInput = document.querySelector('#countdownMinutes');
 const secondsInput = document.querySelector('#countdownSeconds');
@@ -120,6 +121,7 @@ function resetCountdown() {
 function updateCountdownMode() {
   const useClock = countdownMode.value === 'clock';
   document.querySelector('#durationFields').hidden = useClock;
+  countdownPresets.hidden = useClock;
   document.querySelector('#clockField').hidden = !useClock;
   minutesInput.disabled = useClock;
   secondsInput.disabled = useClock;
@@ -157,10 +159,17 @@ function renderCountdown(deadline) {
 }
 
 countdownButton.addEventListener('click', () => {
+  setToolbar(false);
+  countdownMode.value = 'duration';
   updateCountdownMode();
   countdownDialog.showModal();
 });
 countdownMode.addEventListener('change', updateCountdownMode);
+countdownPresets.querySelectorAll('button').forEach(button => {
+  button.addEventListener('click', () => {
+    startCountdown(Date.now() + Number(button.dataset.minutes) * 60_000);
+  });
+});
 document.querySelector('#countdownForm').addEventListener('input', () => { countdownError.hidden = true; });
 document.querySelector('#countdownCancel').addEventListener('click', () => countdownDialog.close());
 countdownExit.addEventListener('click', leavePresentation);
@@ -173,6 +182,10 @@ document.querySelector('#countdownForm').addEventListener('submit', event => {
     countdownError.hidden = false;
     return;
   }
+  startCountdown(deadline);
+});
+
+function startCountdown(deadline) {
   countdownDialog.close();
   message.hidden = true;
   countdown.hidden = false;
@@ -181,7 +194,7 @@ document.querySelector('#countdownForm').addEventListener('submit', event => {
   renderCountdown(deadline);
   enterPresentation();
   countdownExit.focus({ preventScroll: true });
-});
+}
 
 const savedTheme=storage.get('localStorage',keys.theme);
 applyTheme(savedTheme==='light'?'light':'dark');

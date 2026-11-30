@@ -19,10 +19,16 @@
       </label>
       <button class="button button--secondary" id="themeButton" type="button">Světlý režim</button>
       <button class="button button--secondary" id="clearButton" type="button">Vymazat</button>
-      <button class="button button--secondary" id="countdownButton" type="button">Odpočet</button>
       <button class="button" id="fullscreenButton" type="button">Celá obrazovka</button>
     </div>
   </header>
+
+  <button class="countdown-button" id="countdownButton" type="button" aria-label="Odpočet" aria-haspopup="dialog" aria-controls="countdownDialog" title="Odpočet">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="14" r="7"/>
+      <path d="M10 2h4m-2 0v5m5 2 2-2m-7 7v-3"/>
+    </svg>
+  </button>
 
   <button class="settings-button" id="settingsButton" type="button" aria-controls="toolbar" aria-expanded="false">
     <span class="sr-only">Zobrazit nastavení</span>
@@ -52,6 +58,11 @@
       <div id="durationFields" class="duration-fields">
         <label>Minuty <input id="countdownMinutes" type="number" min="0" max="1439" value="5" required></label>
         <label>Sekundy <input id="countdownSeconds" type="number" min="0" max="59" value="0" required></label>
+      </div>
+      <div id="countdownPresets" class="countdown-presets" role="group" aria-label="Rychlé spuštění odpočtu">
+        <button class="button button--secondary" type="button" data-minutes="5">5 min</button>
+        <button class="button button--secondary" type="button" data-minutes="10">10 min</button>
+        <button class="button button--secondary" type="button" data-minutes="15">15 min</button>
       </div>
       <label id="clockField" hidden>Cílový čas
         <input id="countdownClock" type="time" required disabled>

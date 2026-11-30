@@ -35,18 +35,24 @@ body.is-presenting{cursor:pointer}body.is-presenting .toolbar,body.is-presenting
   unicode-range: U+0030-003A;
 }
 .countdown {
-  width: 5ch;
+  display: grid;
   font-family: "MegaText Countdown", ui-monospace, "Cascadia Mono", Consolas, monospace;
   text-align: right;
-  font-size: min(29vw, 62dvh);
+  font-size: min(28vw, 62dvh);
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   line-height: 1;
   white-space: nowrap;
 }
+/* Reserve space using the actual digit and colon widths of the active font. */
+.countdown::before, .countdown > span { grid-area: 1 / 1; }
+.countdown::before {
+  content: "88:88";
+  visibility: hidden;
+}
+.countdown--hours::before { content: "88:88:88"; }
 .countdown--hours {
-  width: 8ch;
-  font-size: min(18vw, 62dvh);
+  font-size: min(17vw, 62dvh);
 }
 .countdown-exit {
   position: fixed;

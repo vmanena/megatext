@@ -17,12 +17,12 @@ Text se ukládá pouze do `sessionStorage`, takže přežije obnovení stránky,
 
 ## Odpočet
 
-Klikněte na **ozubené kolo → Odpočet** a zvolte režim.
+Kliknutím na **ikonu stopek** vlevo od ozubeného kolečka otevřete odpočet.
 
-- **Po zadanou dobu** – zadejte minuty a sekundy.
-- **Do určitého času** – zadejte například 10:45. Pokud už tento čas dnes uplynul, odpočet poběží do zítřka.
+- V režimu **Po zadanou dobu** tlačítka **5 min**, **10 min** a **15 min** spustí odpočet rovnou. Vlastní délku nastavíte v minutách a sekundách.
+- V režimu **Do určitého času** zadejte například 10:45. Pokud už tento čas dnes uplynul, odpočet poběží do zítřka.
 
-Tlačítkem **Spustit na celé obrazovce** zobrazíte odpočet. Po doběhnutí se `0:00` zbarví modře a zůstane na obrazovce. Tlačítkem **Ukončit odpočet** nebo klávesou **Esc** se vrátíte k rozepsanému textu.
+Vlastní délku nebo čas konce potvrďte tlačítkem **Spustit na celé obrazovce**. Po doběhnutí se `0:00` zbarví modře a zůstane na obrazovce. Tlačítkem **Ukončit odpočet** nebo klávesou **Esc** se vrátíte k rozepsanému textu.
 
 ## Vývoj
 

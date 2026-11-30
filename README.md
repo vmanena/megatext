@@ -1,6 +1,6 @@
 # MegaText
 
-Jednoduchý nástroj pro zobrazení krátkého textu přes celou obrazovku. Hodí se například pro Wi-Fi heslo, URL adresu, krátkou zprávu nebo instrukci čitelnou z větší vzdálenosti.
+Jednoduchý nástroj pro zobrazení krátkého textu nebo odpočtu přes celou obrazovku. Hodí se například pro Wi-Fi heslo, URL adresu, krátkou zprávu nebo instrukci čitelnou z větší vzdálenosti. Odpočet se hodí třeba při práci ve třídě.
 
 ## Funkce
 
@@ -8,11 +8,21 @@ Jednoduchý nástroj pro zobrazení krátkého textu přes celou obrazovku. Hod�
 - zachování ručně vložených řádků;
 - světlý a tmavý režim;
 - režim celé obrazovky;
+- odpočet po zadanou dobu nebo do určitého času;
 - ovládání na počítači i mobilu;
 - offline provoz po prvním načtení;
 - bez účtu, analytiky a externích knihoven.
 
 Text se ukládá pouze do `sessionStorage`, takže přežije obnovení stránky, ale po zavření karty se neuchovává. Motiv a zvolená maximální velikost písma se ukládají do `localStorage`.
+
+## Odpočet
+
+Klikněte na **ozubené kolo → Odpočet** a zvolte režim.
+
+- **Po zadanou dobu** – zadejte minuty a sekundy.
+- **Do určitého času** – zadejte například 10:45. Pokud už tento čas dnes uplynul, odpočet poběží do zítřka.
+
+Tlačítkem **Spustit na celé obrazovce** zobrazíte odpočet. Po doběhnutí se `0:00` zbarví modře a zůstane na obrazovce. Tlačítkem **Ukončit odpočet** nebo klávesou **Esc** se vrátíte k rozepsanému textu.
 
 ## Vývoj
 

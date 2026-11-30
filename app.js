@@ -146,9 +146,10 @@ function renderCountdown(deadline) {
   const minutes = Math.floor(remaining / 60) % 60;
   const seconds = remaining % 60;
   const paddedSeconds = String(seconds).padStart(2, '0');
-  const parts = hours ? [hours, minutes, paddedSeconds] : [minutes, paddedSeconds];
+  const formatted = hours
+    ? `${hours}:${String(minutes).padStart(2, '0')}:${paddedSeconds}`
+    : `${minutes}:${paddedSeconds}`;
   countdown.classList.toggle('countdown--hours', hours > 0);
-  const formatted = parts.join(':');
   if (countdown.textContent !== formatted) countdown.textContent = formatted;
   if (!remaining) clearInterval(countdownInterval);
 }

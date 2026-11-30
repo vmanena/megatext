@@ -24,3 +24,44 @@ body.is-presenting{cursor:pointer}body.is-presenting .toolbar,body.is-presenting
 .info-card h1{margin:24px 0;font-size:clamp(2.4rem,8vw,4.5rem);line-height:1}.info-card h2{margin:32px 0 10px;font-size:1.35rem}.info-card p{color:var(--muted);font-size:clamp(1.05rem,2.5vw,1.25rem);line-height:1.65}.back-link{font-weight:700}.support-link{margin-top:8px}
 @media(max-width:600px){.toolbar{padding-right:68px}.toolbar__inner{justify-content:stretch}.size-control{width:100%}.size-control input{flex:1;width:auto}.toolbar .button{flex:1;padding-inline:10px}.footer span:first-child,.footer span:nth-child(2){display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+[hidden] { display: none !important; }
+.countdown {
+  font-size: min(29vw, 62dvh);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+.countdown--hours { font-size: min(18vw, 62dvh); }
+.countdown-exit {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  background: var(--panel);
+  color: var(--text);
+}
+.countdown-dialog {
+  width: min(28rem, calc(100% - 2rem));
+  padding: 24px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--panel);
+  color: var(--text);
+}
+.countdown-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+.countdown-dialog form { display: grid; gap: 12px; }
+.countdown-dialog h2, .countdown-dialog p { margin: 0; }
+.countdown-dialog label { display: grid; gap: 6px; }
+.countdown-dialog input, .countdown-dialog select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.duration-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.countdown-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }

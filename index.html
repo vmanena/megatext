@@ -19,6 +19,7 @@
       </label>
       <button class="button button--secondary" id="themeButton" type="button">Světlý režim</button>
       <button class="button button--secondary" id="clearButton" type="button">Vymazat</button>
+      <button class="button button--secondary" id="countdownButton" type="button">Odpočet</button>
       <button class="button" id="fullscreenButton" type="button">Celá obrazovka</button>
     </div>
   </header>
@@ -34,7 +35,32 @@
   <main class="display" id="display">
     <label class="sr-only" for="message">Text, který chcete zobrazit</label>
     <textarea id="message" class="message" rows="1" wrap="off" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Napište text…" autofocus></textarea>
+    <div class="countdown" id="countdown" role="timer" aria-label="Zbývající čas" hidden></div>
+    <button class="button countdown-exit" id="countdownExit" type="button" hidden>Ukončit odpočet</button>
   </main>
+
+  <dialog id="countdownDialog" class="countdown-dialog" aria-labelledby="countdownTitle">
+    <form id="countdownForm">
+      <h2 id="countdownTitle">Odpočet</h2>
+      <label for="countdownMode">Režim</label>
+      <select id="countdownMode">
+        <option value="duration">Po zadanou dobu</option>
+        <option value="clock">Do určitého času</option>
+      </select>
+      <div id="durationFields" class="duration-fields">
+        <label>Minuty <input id="countdownMinutes" type="number" min="0" max="1439" value="5" required></label>
+        <label>Sekundy <input id="countdownSeconds" type="number" min="0" max="59" value="0" required></label>
+      </div>
+      <label id="clockField" hidden>Cílový čas
+        <input id="countdownClock" type="time" required disabled>
+      </label>
+      <p id="countdownError" role="alert" hidden></p>
+      <div class="countdown-actions">
+        <button class="button button--secondary" id="countdownCancel" type="button">Zrušit</button>
+        <button class="button" type="submit">Spustit na celé obrazovce</button>
+      </div>
+    </form>
+  </dialog>
 
   <footer class="footer">
     <span>MegaText.cz</span><span aria-hidden="true">·</span>

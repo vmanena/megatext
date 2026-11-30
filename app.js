@@ -151,6 +151,7 @@ function renderCountdown(deadline) {
     ? `${hours}:${String(minutes).padStart(2, '0')}:${paddedSeconds}`
     : `${minutes}:${paddedSeconds}`;
   countdown.classList.toggle('countdown--hours', hours > 0);
+  countdown.classList.toggle('countdown--finished', remaining === 0);
   if (countdownValue.textContent !== formatted) countdownValue.textContent = formatted;
   if (!remaining) clearInterval(countdownInterval);
 }

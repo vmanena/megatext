@@ -2,7 +2,7 @@
 .display--qr .message { font-size: clamp(16px, 3vw, 24px) !important; height: 2em !important; }
 .qr-panel { display: grid; justify-items: center; gap: 8px; max-width: 100%; text-align: center; }
 .qr-panel canvas { display: block; width: min(72vw, 55dvh, 480px); height: auto; image-rendering: pixelated; }
-.qr-panel a { color: inherit; font-size: clamp(1.2rem, 4vw, 2.5rem); font-weight: 750; overflow-wrap: anywhere; }
+.qr-panel a { color: inherit; font-size: clamp(1.2rem, 4vw, 2.5rem); font-weight: 750; overflow-wrap: anywhere; text-decoration: none; }
 .qr-panel p { margin: 0; }
 .qr-panel button:disabled { opacity: .7; cursor: wait; }
 .is-presenting .display--qr { grid-template-rows: 1fr; }

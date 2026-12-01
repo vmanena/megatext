@@ -52,7 +52,8 @@ jobs:
           set net:max-retries 2
           set net:timeout 20
           cd /
-          mkdir -p vendor
+          cd vendor || mkdir vendor
+          cd /
           put vendor/qrcode.js -o vendor/qrcode.js
           put qr.css
           put about.html

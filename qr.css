@@ -8,5 +8,8 @@
 .is-presenting .display--qr { grid-template-rows: 1fr; }
 .is-presenting .display--qr .message,
 .is-presenting #shortenButton,
+.is-presenting .qr-back,
 .is-presenting #shortenChallenge { display: none; }
 .is-presenting .qr-panel canvas { width: min(82vw, 73dvh); }
+.qr-panel .qr-back { background: transparent; color: var(--text); font-size: .9rem; }
+.qr-panel .qr-back:hover { background: var(--panel-hover); }

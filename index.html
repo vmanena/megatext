@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=12">
-  <link rel="stylesheet" href="qr.css?v=2">
+  <link rel="stylesheet" href="qr.css?v=3">
 </head>
 <body>
   <header class="toolbar" id="toolbar">
@@ -49,6 +49,7 @@
       <button class="button" id="shortenButton" type="button" hidden>Zkrátit na 10 minut</button>
       <div id="shortenChallenge"></div>
       <p id="shortenStatus" role="status" hidden></p>
+      <button class="button qr-back" id="qrBack" type="button">Zpět k textu</button>
     </section>
     <div class="countdown" id="countdown" role="timer" aria-label="Zbývající čas" hidden>
       <span id="countdownValue"></span>
@@ -91,6 +92,6 @@
     <a href="https://manena.info/podporit/" target="_blank" rel="noopener noreferrer">Podpořit provoz</a>
   </footer>
   <script src="vendor/qrcode.js" defer></script>
-  <script src="app.js?v=12" defer></script>
+  <script src="app.js?v=13" defer></script>
 </body>
 </html>

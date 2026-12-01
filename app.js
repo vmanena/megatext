@@ -323,6 +323,12 @@ function loadTurnstile() {
   return turnstileLoading;
 }
 
+document.querySelector('#qrBack').addEventListener('click', () => {
+  message.value = message.value.replace(/^(\s*)@/, '$1');
+  message.dispatchEvent(new Event('input'));
+  message.focus({ preventScroll: true });
+});
+
 shortenButton.addEventListener('click', async () => {
   const url = qrTarget;
   const version = ++requestVersion;

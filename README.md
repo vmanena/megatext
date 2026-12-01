@@ -10,9 +10,10 @@ Jednoduchý nástroj pro zobrazení krátkého textu nebo odpočtu přes celou o
 - režim pro dyslektiky s písmem OpenDyslexic;
 - režim celé obrazovky;
 - odpočet po zadanou dobu nebo do určitého času;
+- QR kódy pro webové adresy a dočasné krátké odkazy;
 - ovládání na počítači i mobilu;
 - offline provoz po prvním načtení;
-- bez účtu, analytiky a externích knihoven.
+- bez účtu a analytiky.
 
 Text se ukládá pouze do `sessionStorage`, takže přežije obnovení stránky, ale po zavření karty se neuchovává. Motiv, zvolená maximální velikost písma a stav režimu pro dyslektiky se ukládají do `localStorage`.
 
@@ -28,6 +29,14 @@ Kliknutím na **ikonu stopek** vlevo od ozubeného kolečka otevřete odpočet.
 - V režimu **Do určitého času** zadejte například 10:45. Pokud už tento čas dnes uplynul, odpočet poběží do zítřka.
 
 Vlastní délku nebo čas konce potvrďte tlačítkem **Spustit na celé obrazovce**. Po doběhnutí se `0:00` zbarví modře a zůstane na obrazovce. Tlačítkem **Ukončit odpočet** nebo klávesou **Esc** se vrátíte k rozepsanému textu.
+
+## QR kódy a krátké odkazy
+
+Když začnete webovou adresu zavináčem, například `@manena.info`, MegaText zobrazí QR kód. Dlouhou adresu můžete zkrátit na 10 minut.
+
+Kliknutím na **Zkrátit adresu na 10 minut** vytvoříte odkaz na `go.megatext.cz`. QR kód dál vede na původní adresu. Tlačítkem **Zpět k textu** zavřete QR zobrazení a vrátíte se k adrese v editoru.
+
+QR kód se vytváří v prohlížeči a funguje i offline po prvním načtení. Zkrácení adresy vyžaduje připojení k internetu. MegaText při něm použije Cloudflare Turnstile a odešle cílovou adresu zkracovači.
 
 ## Vývoj
 

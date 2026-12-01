@@ -1,4 +1,4 @@
-const CACHE='megatext-v2-16';
+const CACHE='megatext-v2-17';
 const FILES=['./','./index.html','./about.html','./styles.css?v=12','./app.js?v=14','./manifest.webmanifest','./icon.svg','./vendor/qrcode.js','./qr.css?v=3'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));

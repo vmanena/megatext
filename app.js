@@ -250,7 +250,10 @@ function showOriginalAddress(url) {
   qrAddress.href = url.href;
   qrAddress.textContent = url.href.replace(/^https:\/\//, '').replace(/\/$/, '');
   const longAddress = qrAddress.textContent.length > 35;
-  if (longAddress) qrAddress.textContent = url.host;
+  if (longAddress) {
+    const hasPage = url.pathname !== "/" || url.search || url.hash;
+    qrAddress.textContent = hasPage ? url.host + "/…" : url.host;
+  }
   shortenButton.hidden = !longAddress;
 }
 

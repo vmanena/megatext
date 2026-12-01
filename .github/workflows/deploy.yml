@@ -30,6 +30,9 @@ jobs:
           test -s index.html
           test -s about.html
           test -s styles.css
+          test -s qr.css
+          test -s vendor/qrcode.js
+          node --check vendor/qrcode.js
           test -s sw.js
           test -s icon.svg
 
@@ -49,12 +52,15 @@ jobs:
           set net:max-retries 2
           set net:timeout 20
           cd /
-          put index.html
+          mkdir -p vendor
+          put vendor/qrcode.js -o vendor/qrcode.js
+          put qr.css
           put about.html
           put app.js
           put styles.css
           put manifest.webmanifest
-          put sw.js
           put icon.svg
+          put index.html
+          put sw.js
           bye
           FTP_COMMANDS

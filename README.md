@@ -6,6 +6,7 @@ Jednoduchý nástroj pro zobrazení krátkého textu nebo odpočtu přes celou o
 
 - automatické přizpůsobení velikosti textu obrazovce;
 - zachování ručně vložených řádků;
+- rychlé smazání celého textu s možností obnovení;
 - světlý a tmavý režim;
 - režim pro dyslektiky s písmem OpenDyslexic;
 - režim celé obrazovky;
@@ -16,6 +17,10 @@ Jednoduchý nástroj pro zobrazení krátkého textu nebo odpočtu přes celou o
 - bez účtu a analytiky.
 
 Text se ukládá pouze do `sessionStorage`, takže přežije obnovení stránky, ale po zavření karty se neuchovává. Motiv, zvolená maximální velikost písma a stav režimu pro dyslektiky se ukládají do `localStorage`.
+
+## Rychlé smazání textu
+
+V režimu psaní se vlevo dole zobrazí ikona koše, jakmile je v editoru text. Klepnutím na ni smažete celý text. Po smazání ho můžete do osmi sekund obnovit tlačítkem **Vrátit smazání**.
 
 ## Režim pro dyslektiky
 

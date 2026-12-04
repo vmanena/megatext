@@ -366,10 +366,9 @@ shortenButton.addEventListener('click', async () => {
           if (version !== requestVersion) return;
           const link = new URL(shortUrl);
           const remaining = Date.parse(expiresAt) - Date.now();
-          if (!['https://go.megatext.cz', 'https://zuvu.cz'].includes(link.origin) || !(remaining > 0)) {
+          if (link.origin !== 'https://zuvu.cz' || !(remaining > 0)) {
             throw new Error('Neplatný odkaz');
           }
-          link.hostname = 'zuvu.cz';
           removeChallenge();
           qrAddress.href = link.href;
           qrAddress.textContent = link.host + link.pathname;

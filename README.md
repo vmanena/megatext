@@ -20,7 +20,7 @@ Text se ukládá pouze do `sessionStorage`, takže přežije obnovení stránky,
 
 ## Rychlé smazání textu
 
-V režimu psaní se vlevo dole zobrazí ikona koše, jakmile je v editoru text. Klepnutím na ni smažete celý text. Po smazání ho můžete do osmi sekund obnovit tlačítkem **Vrátit smazání**.
+Ikona koše vlevo dole smaže celý text. U QR kódu smaže adresu a vrátí vás do prázdného editoru. Smazaný obsah můžete do osmi sekund obnovit tlačítkem **Vrátit smazání**.
 
 ## Režim pro dyslektiky
 

@@ -8,7 +8,7 @@
   <title>MegaText – text přes celou obrazovku</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
   <link rel="stylesheet" href="qr.css?v=3">
 </head>
 <body>
@@ -85,6 +85,16 @@
     </form>
   </dialog>
 
+  <div class="editor-actions">
+    <button class="editor-clear-button" id="editorClearButton" type="button" aria-label="Smazat text" title="Smazat text" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 6h18M10 11v6m4-6v6M5 6l1 14h12l1-14M9 6V3h6v3"/>
+      </svg>
+    </button>
+    <button class="button button--secondary editor-undo-button" id="undoClearButton" type="button" hidden>Vrátit smazání</button>
+    <span class="sr-only" id="clearStatus" role="status"></span>
+  </div>
+
   <footer class="footer">
     <span>MegaText.cz</span><span aria-hidden="true">·</span>
     <a href="about.html">O aplikaci a nápověda</a>
@@ -92,6 +102,6 @@
     <a href="https://manena.info/podporit/" target="_blank" rel="noopener noreferrer">Podpořit provoz</a>
   </footer>
   <script src="vendor/qrcode.js" defer></script>
-  <script src="app.js?v=16" defer></script>
+  <script src="app.js?v=17" defer></script>
 </body>
 </html>

@@ -5,7 +5,6 @@ const settingsButton=document.querySelector('#settingsButton');
 const sizeInput=document.querySelector('#sizeInput');
 const dyslexiaButton=document.querySelector('#dyslexiaButton');
 const themeButton=document.querySelector('#themeButton');
-const clearButton=document.querySelector('#clearButton');
 const editorClearButton = document.querySelector('#editorClearButton');
 const undoClearButton = document.querySelector('#undoClearButton');
 const clearStatus = document.querySelector('#clearStatus');
@@ -145,7 +144,6 @@ function clearText() {
   }
 }
 
-clearButton.addEventListener('click', clearText);
 editorClearButton.addEventListener('click', clearText);
 undoClearButton.addEventListener('click', () => {
   message.value = clearedText;
@@ -313,7 +311,6 @@ function removeChallenge() {
 }
 
 function updateQr() {
-  editorClearButton.hidden = !message.value;
   const url = qrUrl(message.value);
   const target = url?.href;
   if (qrTarget !== target) {
@@ -348,6 +345,10 @@ function updateQr() {
     }
   }
   qrPanel.hidden = !qrTarget || !countdown.hidden;
+  const clearLabel = qrPanel.hidden ? 'Smazat text' : 'Smazat adresu';
+  editorClearButton.hidden = !message.value;
+  editorClearButton.title = clearLabel;
+  editorClearButton.setAttribute('aria-label', clearLabel);
   display.classList.toggle('display--qr', !qrPanel.hidden);
 }
 

@@ -6,6 +6,12 @@ const sizeInput=document.querySelector('#sizeInput');
 const dyslexiaButton=document.querySelector('#dyslexiaButton');
 const themeButton=document.querySelector('#themeButton');
 const clearButton=document.querySelector('#clearButton');
+const editorClearButton = document.querySelector('#editorClearButton');
+const undoClearButton = document.querySelector('#undoClearButton');
+const clearStatus = document.querySelector('#clearStatus');
+let clearedText = '';
+let undoClearTimer;
+
 const fullscreenButton=document.querySelector('#fullscreenButton');
 const themeMeta=document.querySelector('meta[name="theme-color"]');
 
@@ -102,13 +108,51 @@ document.addEventListener('keydown',event=>{
   if(event.key!=='Escape')return;
   if(document.body.classList.contains('is-presenting'))leavePresentation();else setToolbar(false);
 });
-message.addEventListener('input',()=>{storage.set('sessionStorage',keys.text,message.value);updateQr();fitText()});
+message.addEventListener('input', () => {
+  dismissClearUndo();
+  storage.set('sessionStorage', keys.text, message.value);
+  updateQr();
+  fitText();
+});
 sizeInput.addEventListener('input',()=>{storage.set('localStorage',keys.size,sizeInput.value);fitText()});
 themeButton.addEventListener('click',()=>{
   const next=document.documentElement.dataset.theme==='light'?'dark':'light';
   storage.set('localStorage',keys.theme,next);applyTheme(next);fitText();
 });
-clearButton.addEventListener('click',()=>{message.value='';storage.remove('sessionStorage',keys.text);setToolbar(false);updateQr();fitText();message.focus()});
+function dismissClearUndo() {
+  clearTimeout(undoClearTimer);
+  if (document.activeElement === undoClearButton) message.focus({ preventScroll: true });
+  clearedText = '';
+  undoClearButton.hidden = true;
+  clearStatus.textContent = '';
+}
+
+function clearText() {
+  const previousText = message.value;
+  dismissClearUndo();
+  message.value = '';
+  storage.remove('sessionStorage', keys.text);
+  setToolbar(false);
+  updateQr();
+  fitText();
+  message.focus({ preventScroll: true });
+
+  if (previousText) {
+    clearedText = previousText;
+    undoClearButton.hidden = false;
+    clearStatus.textContent = 'Text smazán. Smazání můžete vrátit.';
+    undoClearTimer = setTimeout(dismissClearUndo, 8000);
+  }
+}
+
+clearButton.addEventListener('click', clearText);
+editorClearButton.addEventListener('click', clearText);
+undoClearButton.addEventListener('click', () => {
+  message.value = clearedText;
+  message.dispatchEvent(new Event('input'));
+  message.focus({ preventScroll: true });
+  clearStatus.textContent = 'Text obnoven.';
+});
 fullscreenButton.addEventListener('click',enterPresentation);
 display.addEventListener('click',event=>{if(document.body.classList.contains('is-presenting')&&countdown.hidden&&!event.target.closest('a, button, iframe'))leavePresentation()});
 document.addEventListener('fullscreenchange',()=>{
@@ -269,6 +313,7 @@ function removeChallenge() {
 }
 
 function updateQr() {
+  editorClearButton.hidden = !message.value;
   const url = qrUrl(message.value);
   const target = url?.href;
   if (qrTarget !== target) {

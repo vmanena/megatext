@@ -37,7 +37,7 @@ Vlastní délku nebo čas konce potvrďte tlačítkem **Spustit na celé obrazov
 
 ## QR kódy a krátké odkazy
 
-Když začnete webovou adresu zavináčem, například `@manena.info`, MegaText zobrazí QR kód. Dlouhou adresu můžete zkrátit na 10 minut.
+Když začnete webovou adresu zavináčem, například `@manena.info`, MegaText zobrazí QR kód. Dlouhou adresu můžete zkrátit na 10 minut. Kliknutím na QR kód nebo adresu je můžete zvětšit přes celou obrazovku. Zvětšení zavřete křížkem nebo klávesou Esc.
 
 Kliknutím na **Zkrátit adresu na 10 minut** vytvoříte odkaz na `zuvu.cz`. QR kód dál vede na původní adresu. Tlačítkem **Zpět k textu** zavřete QR zobrazení a vrátíte se k adrese v editoru.
 

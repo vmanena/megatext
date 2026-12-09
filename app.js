@@ -105,6 +105,7 @@ document.addEventListener('click',event=>{
 });
 document.addEventListener('keydown',event=>{
   if(event.key!=='Escape')return;
+  if(qrDetail.open){event.preventDefault();qrDetail.close();return;}
   if(document.body.classList.contains('is-presenting'))leavePresentation();else setToolbar(false);
 });
 message.addEventListener('input', () => {
@@ -263,6 +264,44 @@ function startCountdown(deadline) {
 const qrPanel = document.querySelector('#qrPanel');
 const qrCanvas = document.querySelector('#qrCanvas');
 const qrAddress = document.querySelector('#qrAddress');
+const qrDetail = document.querySelector('#qrDetail');
+const qrDetailCanvas = document.querySelector('#qrDetailCanvas');
+const qrDetailAddress = document.querySelector('#qrDetailAddress');
+const qrDetailContent = document.querySelector('#qrDetailContent');
+
+function fitQrDetailAddress() {
+  if (!qrDetail.open || qrDetailAddress.hidden) return;
+  let low = 1, high = 1000, best = 1;
+  while (low <= high) {
+    const size = Math.floor((low + high) / 2);
+    qrDetailAddress.style.fontSize = size + 'px';
+    if (qrDetailAddress.scrollHeight <= qrDetailContent.clientHeight && qrDetailAddress.scrollWidth <= qrDetailContent.clientWidth + 1) {
+      best = size; low = size + 1;
+    } else high = size - 1;
+  }
+  qrDetailAddress.style.fontSize = best + 'px';
+}
+function refreshQrDetailAddress() {
+  if (!qrDetail.open || qrDetailAddress.hidden) return;
+  qrDetailAddress.textContent = qrAddress.dataset.url.replace(/^https:\/\//, '').replace(/\/$/, '');
+  fitQrDetailAddress();
+}
+function openQrDetail(address) {
+  qrDetailCanvas.hidden = address;
+  qrDetailAddress.hidden = !address;
+  if (!address) {
+    qrDetailCanvas.width = qrCanvas.width;
+    qrDetailCanvas.height = qrCanvas.height;
+    qrDetailCanvas.getContext('2d').drawImage(qrCanvas, 0, 0);
+  }
+  qrDetail.showModal();
+  refreshQrDetailAddress();
+}
+document.querySelector('#qrZoom').addEventListener('click', () => openQrDetail(false));
+qrAddress.addEventListener('click', () => openQrDetail(true));
+document.querySelector('#qrDetailClose').addEventListener('click', () => qrDetail.close());
+window.addEventListener('resize', fitQrDetailAddress);
+
 const shortenButton = document.querySelector('#shortenButton');
 const shortenChallenge = document.querySelector('#shortenChallenge');
 const shortenStatus = document.querySelector('#shortenStatus');
@@ -289,7 +328,7 @@ function qrUrl(text) {
 }
 
 function showOriginalAddress(url) {
-  qrAddress.href = url.href;
+  qrAddress.dataset.url = url.href;
   qrAddress.textContent = url.href.replace(/^https:\/\//, '').replace(/\/$/, '');
   const longAddress = qrAddress.textContent.length > 12;
   if (longAddress) {
@@ -297,6 +336,7 @@ function showOriginalAddress(url) {
     qrAddress.textContent = hasPage ? url.host + "/…" : url.host;
   }
   shortenButton.hidden = !longAddress;
+  refreshQrDetailAddress();
 }
 
 function showShortenStatus(text) {
@@ -416,8 +456,9 @@ shortenButton.addEventListener('click', async () => {
             throw new Error('Neplatný odkaz');
           }
           removeChallenge();
-          qrAddress.href = link.href;
+          qrAddress.dataset.url = link.href;
           qrAddress.textContent = link.host + link.pathname;
+          refreshQrDetailAddress();
           shortenButton.hidden = true;
           showShortenStatus('Platí do ' + new Date(expiresAt).toLocaleTimeString('cs-CZ', {
             hour: '2-digit', minute: '2-digit',

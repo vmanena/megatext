@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=14">
-  <link rel="stylesheet" href="qr.css?v=3">
+  <link rel="stylesheet" href="qr.css?v=4">
 </head>
 <body>
   <header class="toolbar" id="toolbar">
@@ -43,8 +43,8 @@
     <label class="sr-only" for="message">Text, který chcete zobrazit</label>
     <textarea id="message" class="message" rows="1" wrap="off" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Napište text…" autofocus></textarea>
     <section id="qrPanel" class="qr-panel" aria-label="QR kód odkazu" hidden>
-      <canvas id="qrCanvas" role="img" aria-label="QR kód odkazu"></canvas>
-      <a id="qrAddress" target="_blank" rel="noopener noreferrer"></a>
+      <button class="qr-zoom-trigger" id="qrZoom" type="button" aria-label="Zvětšit QR kód" title="Zvětšit QR kód"><canvas id="qrCanvas" role="img" aria-label="QR kód odkazu"></canvas></button>
+      <button class="qr-zoom-trigger" id="qrAddress" type="button" title="Zvětšit adresu"></button>
       <button class="button" id="shortenButton" type="button" hidden>Zkrátit adresu na 10 minut</button>
       <div id="shortenChallenge"></div>
       <p id="shortenStatus" role="status" hidden></p>
@@ -55,6 +55,14 @@
     </div>
     <button class="button countdown-exit" id="countdownExit" type="button" hidden>Ukončit odpočet</button>
   </main>
+
+  <dialog id="qrDetail" class="qr-detail" aria-label="Zvětšené zobrazení">
+    <button class="qr-detail-close" id="qrDetailClose" type="button" aria-label="Zavřít zvětšení" title="Zavřít zvětšení">×</button>
+    <div class="qr-detail-content" id="qrDetailContent">
+      <canvas id="qrDetailCanvas" role="img" aria-label="Zvětšený QR kód" hidden></canvas>
+      <div class="qr-detail-address" id="qrDetailAddress" hidden></div>
+    </div>
+  </dialog>
 
   <dialog id="countdownDialog" class="countdown-dialog" aria-labelledby="countdownTitle">
     <form id="countdownForm">
@@ -101,6 +109,6 @@
     <a href="https://manena.info/podporit/" target="_blank" rel="noopener noreferrer">Podpořit provoz</a>
   </footer>
   <script src="vendor/qrcode.js" defer></script>
-  <script src="app.js?v=18" defer></script>
+  <script src="app.js?v=19" defer></script>
 </body>
 </html>

@@ -291,7 +291,7 @@ function qrUrl(text) {
 function showOriginalAddress(url) {
   qrAddress.href = url.href;
   qrAddress.textContent = url.href.replace(/^https:\/\//, '').replace(/\/$/, '');
-  const longAddress = qrAddress.textContent.length > 35;
+  const longAddress = qrAddress.textContent.length > 12;
   if (longAddress) {
     const hasPage = url.pathname !== "/" || url.search || url.hash;
     qrAddress.textContent = hasPage ? url.host + "/…" : url.host;

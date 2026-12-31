@@ -23,3 +23,9 @@
 .qr-detail-address { width: 100%; text-align: center; overflow-wrap: anywhere; font-weight: 750; line-height: 1.15; }
 .qr-detail-close { position: absolute; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--panel); color: var(--text); cursor: pointer; font-size: 26px; z-index: 1; }
 .qr-detail-close:hover { background: var(--panel-hover); }
+
+:root[data-dyslexia="true"] .qr-panel #qrAddress,
+:root[data-dyslexia="true"] .qr-detail-address {
+  font-family: "OpenDyslexic", "MegaText Inter", system-ui, sans-serif;
+  font-weight: 400;
+}

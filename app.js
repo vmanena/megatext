@@ -69,6 +69,7 @@ function applyTextFont(useOpenDyslexic) {
   document.fonts?.load(face).then(() => {
     if (countdown.hidden && document.documentElement.dataset.dyslexia === String(useOpenDyslexic)) {
       fitText();
+      fitQrDetailAddress();
     }
   }).catch(() => {});
 }
